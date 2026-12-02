@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdventuresOfBiru | Overland Moto Consulting by Rohit Upadhyay</title>
+  <meta name="description" content="Independent overland motorcycle expedition consulting by Rohit Upadhyay (30-country France-to-Mongolia Honda NX500 rider). Route architecture, GPX packs, visas, Carnet de Passages (CPD), and live on-road support." />
+
+  <!-- Google Fonts: Oswald (headings) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0F1419',
+            slateDark: '#181F26',
+            slateCard: '#1F2832',
+            stoneLight: '#F8F7F4',
+            stoneMuted: '#ECEAE4',
+            amberRust: '#D96B27',
+            amberHover: '#BF581A',
+            sand: '#C8BFA8',
+            olive: '#4A5D4E',
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle Topographic Map Contour Background Pattern (Inline SVG Data URI) */
+    .topo-bg-dark {
+      background-color: #0F1419;
+      background-image: url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.2'%3E%3Cpath d='M-50 120 C 80 60, 140 200, 280 150 C 420 100, 480 220, 650 160'/%3E%3Cpath d='M-50 170 C 90 110, 160 250, 300 200 C 440 150, 500 270, 650 210'/%3E%3Cpath d='M-50 220 C 100 160, 180 300, 320 250 C 460 200, 520 320, 650 260'/%3E%3Cpath d='M-50 340 C 120 280, 210 420, 360 360 C 480 310, 540 430, 650 380'/%3E%3Cpath d='M-50 390 C 130 330, 230 470, 380 410 C 500 360, 560 480, 650 430'/%3E%3Cpath d='M120 -40 C 180 80, 60 180, 140 300 C 220 420, 100 520, 180 640'/%3E%3Cpath d='M420 -40 C 360 90, 480 210, 400 330 C 320 450, 440 530, 380 640'/%3E%3Ccircle cx='300' cy='300' r='90'/%3E%3Ccircle cx='300' cy='300' r='140'/%3E%3Ccircle cx='300' cy='300' r='195'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .topo-bg-light {
+      background-color: #F8F7F4;
+      background-image: url("data:image/svg+xml,%3Csvg width='500' height='500' viewBox='0 0 500 500' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F1419' stroke-opacity='0.035' stroke-width='1'%3E%3Cpath d='M-40 100 C 70 40, 150 180, 260 120 C 370 60, 430 190, 540 130'/%3E%3Cpath d='M-40 160 C 90 100, 170 240, 280 180 C 390 120, 450 250, 540 190'/%3E%3Cpath d='M-40 310 C 100 250, 190 390, 310 330 C 420 270, 470 400, 540 350'/%3E%3Ccircle cx='120' cy='380' r='70'/%3E%3Ccircle cx='120' cy='380' r='115'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Smooth accordion transition */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F1419;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D96B27;
+    }
+  </style>
+</head>
+<body class="bg-stoneLight text-obsidian font-sans antialiased selection:bg-amberRust selection:text-white">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-amberRust flex items-center justify-center shadow-lg shadow-amberRust/20 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.25" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-xl tracking-wider text-white uppercase font-bold block leading-none">AdventuresOfBiru</span>
+            <span class="text-[10px] tracking-[0.2em] text-sand uppercase block mt-0.5">Overland Moto Consulting</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-gray-300">
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#routes" class="hover:text-white transition-colors">Routes</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#estimator" class="hover:text-white transition-colors">Estimator</a>
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Right Controls: Currency Toggle + CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Compact Navbar Currency Switcher -->
+          <div class="hidden sm:inline-flex items-center bg-slateDark p-1 rounded-lg border border-white/10" role="group" aria-label="Currency selector">
+            <button onclick="setCurrency('USD')" data-curr="USD" class="nav-curr-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-amberRust text-white">USD $</button>
+            <button onclick="setCurrency('EUR')" data-curr="EUR" class="nav-curr-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all text-gray-400 hover:text-white">EUR €</button>
+            <button onclick="setCurrency('INR')" data-curr="INR" class="nav-curr-btn px-2.5 py-1 rounded-md text-xs font-bold transition-all text-gray-400 hover:text-white">INR ₹</button>
+          </div>
+
+          <button
+            onclick="openBookingModal({ packageName: '1-Hour Strategy Call' })"
+            class="hidden md:inline-flex items-center gap-2 bg-amberRust hover:bg-amberHover text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition-all shadow-md shadow-amberRust/20 active:scale-95"
+          >
+            <span>Book Consultation</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobileMenuBtn"
+            aria-label="Toggle Menu"
+            class="xl:hidden p-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+          >
+            <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="closeMenuIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-slateDark border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-white/5 hover:text-white font-medium">Services</a>
+      <a href="#routes" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-white/5 hover:text-white font-medium">Routes</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-white/5 hover:text-white font-medium">Pricing</a>
+      <a href="#estimator" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-white/5 hover:text-white font-medium">Estimator</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-white/5 hover:text-white font-medium">About</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-white/5 hover:text-white font-medium">FAQ</a>
+
+      <!-- Mobile Currency Switcher -->
+      <div class="pt-2 pb-1 flex items-center justify-between px-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-sand">Currency</span>
+        <div class="inline-flex items-center bg-obsidian p-1 rounded-lg border border-white/10">
+          <button onclick="setCurrency('USD')" data-curr="USD" class="nav-curr-btn px-3 py-1 rounded text-xs font-bold bg-amberRust text-white">USD $</button>
+          <button onclick="setCurrency('EUR')" data-curr="EUR" class="nav-curr-btn px-3 py-1 rounded text-xs font-bold text-gray-400">EUR €</button>
+          <button onclick="setCurrency('INR')" data-curr="INR" class="nav-curr-btn px-3 py-1 rounded text-xs font-bold text-gray-400">INR ₹</button>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <button
+          onclick="openBookingModal({ packageName: '1-Hour Strategy Call' })"
+          class="w-full bg-amberRust hover:bg-amberHover text-white font-semibold text-sm px-5 py-3 rounded-lg transition-all"
+        >
+          Book Consultation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative topo-bg-dark text-white overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-amberRust/10 via-transparent to-obsidian pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 md:pt-24 md:pb-28">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-sand/25 text-sand text-xs font-semibold tracking-widest uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-amberRust animate-pulse"></span>
+          France to Mongolia &amp; Back • Honda NX500 • Independent Advisory
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[1.05] text-white mb-6">
+          Cross Borders on Two Wheels. <span class="text-amberRust">Zero Guesswork.</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-2xl mb-10">
+          Field-tested overland motorcycle consulting by Rohit Upadhyay—covering route architecture, self-guided GPX packs, visas &amp; LOIs, Carnet de Passages (CPD) strategy, and live on-road WhatsApp support.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-16">
+          <button
+            onclick="openBookingModal({ packageName: '1-Hour Strategy Call' })"
+            class="inline-flex items-center justify-center gap-2.5 bg-amberRust hover:bg-amberHover text-white font-semibold px-7 py-4 rounded-xl text-base transition-all shadow-lg shadow-amberRust/25 active:scale-95"
+          >
+            <span>Book Consultation</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+          <a
+            href="#estimator"
+            class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold px-7 py-4 rounded-xl text-base transition-all"
+          >
+            <span>Build Your Ride Estimator</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Key Stats Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-8 border-t border-white/10">
+        <div class="bg-slateDark/75 border border-white/5 rounded-xl p-4 sm:p-5">
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white">30+ Countries</div>
+          <div class="text-xs sm:text-sm text-sand mt-1">Ridden Solo Overland</div>
+        </div>
+        <div class="bg-slateDark/75 border border-white/5 rounded-xl p-4 sm:p-5">
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white">40,000+ km</div>
+          <div class="text-xs sm:text-sm text-sand mt-1">Overland Distance Logged</div>
+        </div>
+        <div class="bg-slateDark/75 border border-white/5 rounded-xl p-4 sm:p-5">
+          <div class="font-display text-xl sm:text-2xl font-bold text-amberRust leading-tight">Visa &amp; CPD</div>
+          <div class="text-xs sm:text-sm text-sand mt-1">Border &amp; Customs Guidance</div>
+        </div>
+        <div class="bg-slateDark/75 border border-white/5 rounded-xl p-4 sm:p-5">
+          <div class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">Self-Guided</div>
+          <div class="text-xs sm:text-sm text-sand mt-1">Field-Tested GPX Packs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION ==================== -->
+  <section id="services" class="py-20 md:py-28 topo-bg-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-amberRust">Consulting Capabilities</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase text-obsidian mt-2">
+            Every Mile &amp; Border Covered
+          </h2>
+        </div>
+        <p class="text-gray-600 max-w-md text-sm sm:text-base">
+          Filter by category to see how we eliminate bureaucratic friction, mechanical guesswork, and route dead-ends.
+        </p>
+      </div>
+
+      <!-- Interactive Category Pills: All, Planning, Paperwork, On-Road -->
+      <div id="serviceTabs" class="flex flex-wrap gap-2 mb-10">
+        <button data-filter="all" class="service-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-obsidian text-white">All</button>
+        <button data-filter="planning" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-gray-700 border border-gray-200 hover:border-obsidian">Planning</button>
+        <button data-filter="paperwork" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-gray-700 border border-gray-200 hover:border-obsidian">Paperwork</button>
+        <button data-filter="on-road" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-gray-700 border border-gray-200 hover:border-obsidian">On-Road</button>
+      </div>
+
+      <!-- 6 Service Cards Grid -->
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Route Architecture -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="planning">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-obsidian text-amberRust flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-olive bg-olive/10 px-2.5 py-1 rounded-md">Planning</span>
+            <h3 class="font-display text-xl font-bold uppercase text-obsidian mt-3 mb-2">Route Architecture</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Realistic daily mileage aligned with mountain pass openings, monsoon windows, steppe heat, fuel ranges, and border operating hours—so you ride at the right time.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gray-500">Seasonality • Pace • Fuel</span>
+            <button onclick="openBookingModal({ packageName: 'Service Inquiry: Route Architecture', notes: 'Interested in Route Architecture & seasonality planning.' })" class="text-xs font-bold uppercase tracking-wider text-amberRust hover:text-amberHover inline-flex items-center gap-1">
+              Inquire <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Visas & LOIs -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="paperwork">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-obsidian text-amberRust flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amberRust bg-amberRust/10 px-2.5 py-1 rounded-md">Paperwork</span>
+            <h3 class="font-display text-xl font-bold uppercase text-obsidian mt-3 mb-2">Visas &amp; LOIs</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Step-by-step sequencing for e-Visas, Letters of Invitation (LOI), GBAO/Pamir permits, Inner Line Permits (ILP), and land-border entry rules tailored to your passport.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gray-500">e-Visas • LOIs • Permits</span>
+            <button onclick="openBookingModal({ packageName: 'Paperwork & CPD Assist', notes: 'Interested in Visas, LOIs & regional permits roadmap.' })" class="text-xs font-bold uppercase tracking-wider text-amberRust hover:text-amberHover inline-flex items-center gap-1">
+              Inquire <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Carnet de Passages (CPD) Support -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="paperwork">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-obsidian text-amberRust flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amberRust bg-amberRust/10 px-2.5 py-1 rounded-md">Paperwork</span>
+            <h3 class="font-display text-xl font-bold uppercase text-obsidian mt-3 mb-2">Carnet de Passages (CPD) Support</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Navigate CPD deposits, Temporary Import Permits (TIP), third-party border insurance, customs stamping protocols, and vetted air/sea freight brokers with zero surprises.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gray-500">CPD • TIPs • Freight</span>
+            <button onclick="openBookingModal({ packageName: 'Paperwork & CPD Assist', notes: 'Interested in Carnet de Passages (CPD) & customs advisory.' })" class="text-xs font-bold uppercase tracking-wider text-amberRust hover:text-amberHover inline-flex items-center gap-1">
+              Inquire <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4: Self-Guided Tour Blueprints -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="planning">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-obsidian text-amberRust flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-olive bg-olive/10 px-2.5 py-1 rounded-md">Planning</span>
+            <h3 class="font-display text-xl font-bold uppercase text-obsidian mt-3 mb-2">Self-Guided Tour Blueprints</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Ride independently at your own pace. Receive custom daily GPX tracks, offline map packs, vetted rider-friendly stays, fuel/mechanic pins, and proven wild camping coordinates.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gray-500">GPX Files • Wild Camp • Stays</span>
+            <button onclick="openBookingModal({ packageName: 'Full Expedition Blueprint', notes: 'Interested in a custom Self-Guided Tour Blueprint.' })" class="text-xs font-bold uppercase tracking-wider text-amberRust hover:text-amberHover inline-flex items-center gap-1">
+              Inquire <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5: Bike & Gear Audits -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="on-road">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-obsidian text-amberRust flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-obsidian bg-gray-200 px-2.5 py-1 rounded-md">On-Road</span>
+            <h3 class="font-display text-xl font-bold uppercase text-obsidian mt-3 mb-2">Bike &amp; Gear Audits</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Cut dead weight before departure. We audit your luggage system, tire selection, tool roll, critical spares, and 4-season wild camping kit so your bike stays nimble off-tarmac.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gray-500">Weight • Spares • Tires</span>
+            <button onclick="openBookingModal({ packageName: '1-Hour Strategy Call', notes: 'Interested in a Bike, Luggage & Gear Setup Audit.' })" class="text-xs font-bold uppercase tracking-wider text-amberRust hover:text-amberHover inline-flex items-center gap-1">
+              Inquire <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 6: Live WhatsApp On-Road Support -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="on-road">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-obsidian text-amberRust flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-obsidian bg-gray-200 px-2.5 py-1 rounded-md">On-Road</span>
+            <h3 class="font-display text-xl font-bold uppercase text-obsidian mt-3 mb-2">Live WhatsApp On-Road Support</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Your remote mission control while riding. Real-time rerouting around closed borders or mudslides, customs troubleshooting, local mechanic contacts, and emergency logistics.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gray-500">Live Rerouting • Border Help</span>
+            <button onclick="openBookingModal({ packageName: 'VIP End-to-End Concierge', notes: 'Interested in Live WhatsApp On-Road Support retainer.' })" class="text-xs font-bold uppercase tracking-wider text-amberRust hover:text-amberHover inline-flex items-center gap-1">
+              Inquire <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SIGNATURE SELF-GUIDED ROUTE LIBRARY ==================== -->
+  <section id="routes" class="py-20 md:py-28 bg-obsidian text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-amberRust">Field-Tested Tracks</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase text-white mt-2">
+            Signature Self-Guided Route Library
+          </h2>
+        </div>
+        <p class="text-gray-400 max-w-md text-sm sm:text-base">
+          Every route is built from firsthand tire tracks—complete with daily GPX files, fuel stops, border notes, and vetted wild camp spots.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Route 1: Pamir Highway & Central Asia -->
+        <div class="bg-slateDark border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amberRust/50 transition-colors">
+          <div>
+            <div class="h-2.5 bg-gradient-to-r from-amberRust to-sand"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sand bg-white/10 px-2.5 py-1 rounded">Central Asia</span>
+                <span class="text-xs text-amberRust font-semibold">Challenging</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">Pamir Highway &amp; Central Asia</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Kazakhstan, Uzbekistan, Tajikistan &amp; Kyrgyzstan. High-altitude Wakhan Corridor, Bartang Valley options, Silk Road cities, and alpine yurt camps.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Ak-Baital 4,655m</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Wakhan Corridor</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">GBAO Permit Guide</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs border-t border-white/10 pt-4 text-gray-300">
+                <div><span class="text-gray-500 block">Best Season</span>Jun – Sep</div>
+                <div><span class="text-gray-500 block">Duration</span>18 – 30 Days</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openBookingModal({ packageName: 'GPX Pack Request', notes: 'Requesting GPX Pack for: Pamir Highway & Central Asia (18–30 Days, Jun–Sep).' })" class="w-full py-3 rounded-xl bg-white/5 hover:bg-amberRust text-white text-sm font-semibold border border-white/10 hover:border-amberRust transition-all">
+              Request GPX Pack
+            </button>
+          </div>
+        </div>
+
+        <!-- Route 2: Mongolia Steppe Loop -->
+        <div class="bg-slateDark border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amberRust/50 transition-colors">
+          <div>
+            <div class="h-2.5 bg-gradient-to-r from-olive to-sand"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sand bg-white/10 px-2.5 py-1 rounded">Eurasia / Steppe</span>
+                <span class="text-xs text-amberRust font-semibold">Expedition</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">Mongolia Steppe Loop</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Russian Altai's Chuysky Trakt into western Mongolia's endless dirt tracks, river crossings, remote fuel logistics, and premier wild camping valleys.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Chuysky Trakt</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Altai Tavan Bogd</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Wild Camp Pins</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs border-t border-white/10 pt-4 text-gray-300">
+                <div><span class="text-gray-500 block">Best Season</span>Jul – Aug</div>
+                <div><span class="text-gray-500 block">Duration</span>14 – 25 Days</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openBookingModal({ packageName: 'GPX Pack Request', notes: 'Requesting GPX Pack for: Mongolia Steppe Loop (14–25 Days, Jul–Aug).' })" class="w-full py-3 rounded-xl bg-white/5 hover:bg-amberRust text-white text-sm font-semibold border border-white/10 hover:border-amberRust transition-all">
+              Request GPX Pack
+            </button>
+          </div>
+        </div>
+
+        <!-- Route 3: Balkans & Caucasus Corridor -->
+        <div class="bg-slateDark border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amberRust/50 transition-colors">
+          <div>
+            <div class="h-2.5 bg-gradient-to-r from-sand to-amberRust"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sand bg-white/10 px-2.5 py-1 rounded">Europe &amp; Caucasus</span>
+                <span class="text-xs text-sand font-semibold">Intermediate</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">Balkans &amp; Caucasus Corridor</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Albania's SH20 &amp; Montenegro's Durmitor Ring eastbound into Georgia's Tusheti &amp; Ushguli dirt passes and Armenia's rugged mountain monasteries.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Durmitor Ring</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Tusheti Pass</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Border Cheat Sheets</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs border-t border-white/10 pt-4 text-gray-300">
+                <div><span class="text-gray-500 block">Best Season</span>May – Oct</div>
+                <div><span class="text-gray-500 block">Duration</span>14 – 24 Days</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openBookingModal({ packageName: 'GPX Pack Request', notes: 'Requesting GPX Pack for: Balkans & Caucasus Corridor (14–24 Days, May–Oct).' })" class="w-full py-3 rounded-xl bg-white/5 hover:bg-amberRust text-white text-sm font-semibold border border-white/10 hover:border-amberRust transition-all">
+              Request GPX Pack
+            </button>
+          </div>
+        </div>
+
+        <!-- Route 4: Trans-Turkey & Black Canyon -->
+        <div class="bg-slateDark border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amberRust/50 transition-colors">
+          <div>
+            <div class="h-2.5 bg-gradient-to-r from-amberRust to-olive"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sand bg-white/10 px-2.5 py-1 rounded">Anatolia</span>
+                <span class="text-xs text-emerald-400 font-semibold">Intermediate</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">Trans-Turkey &amp; Black Canyon</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                Cappadocia backroads, Kemaliye's Stone Road (Taş Yolu) &amp; Karanlık Kanyon, Kaçkar alpine tracks, and eastern Anatolian highlands.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Kemaliye Stone Road</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Black Sea Highlands</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Cappadocia Dirt</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs border-t border-white/10 pt-4 text-gray-300">
+                <div><span class="text-gray-500 block">Best Season</span>May – Oct</div>
+                <div><span class="text-gray-500 block">Duration</span>10 – 16 Days</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openBookingModal({ packageName: 'GPX Pack Request', notes: 'Requesting GPX Pack for: Trans-Turkey & Black Canyon (10–16 Days, May–Oct).' })" class="w-full py-3 rounded-xl bg-white/5 hover:bg-amberRust text-white text-sm font-semibold border border-white/10 hover:border-amberRust transition-all">
+              Request GPX Pack
+            </button>
+          </div>
+        </div>
+
+        <!-- Route 5: Indian Himalayas & MP Heritage Loop -->
+        <div class="bg-slateDark border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amberRust/50 transition-colors md:col-span-2">
+          <div>
+            <div class="h-2.5 bg-gradient-to-r from-amberRust via-sand to-olive"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sand bg-white/10 px-2.5 py-1 rounded">South Asia / India</span>
+                <span class="text-xs text-amberRust font-semibold">Intermediate – Challenging</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">Indian Himalayas &amp; MP Heritage Loop</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4 max-w-2xl">
+                Summer high-altitude circuits through Ladakh, Zanskar, and Spiti's 5,000m+ passes—or winter heritage loops across Madhya Pradesh's backroads, Mandu, Orchha, and tiger-reserve corridors. Includes ILP permit checklists and vetted rental contacts.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">Zanskar &amp; Spiti</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">MP Heritage Backroads</span>
+                <span class="text-[11px] bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded">ILP Permits &amp; Rentals</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs border-t border-white/10 pt-4 text-gray-300">
+                <div><span class="text-gray-500 block">Best Season</span>Jun–Sep (Himalayas) / Nov–Feb (MP)</div>
+                <div><span class="text-gray-500 block">Duration</span>7 – 21 Days</div>
+                <div class="hidden sm:block"><span class="text-gray-500 block">Bike Options</span>Own Bike or Local Rental</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openBookingModal({ packageName: 'GPX Pack Request', notes: 'Requesting GPX Pack for: Indian Himalayas & MP Heritage Loop (7–21 Days).' })" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-white/5 hover:bg-amberRust text-white text-sm font-semibold border border-white/10 hover:border-amberRust transition-all">
+              Request GPX Pack
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING & PACKAGES SECTION ==================== -->
+  <section id="pricing" class="py-20 md:py-28 bg-stoneLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header + Currency Switcher -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-amberRust">Transparent Consulting Fees</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase text-obsidian mt-2">
+            Pricing &amp; Packages
+          </h2>
+          <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-xl">
+            No hidden commissions or tour markups. Pay only for the exact level of planning, paperwork, or on-road backup you need.
+          </p>
+        </div>
+
+        <!-- Synced Currency Switcher -->
+        <div class="inline-flex items-center bg-white p-1.5 rounded-xl border border-gray-200 shadow-sm self-start md:self-auto">
+          <button onclick="setCurrency('USD')" data-curr="USD" class="curr-btn px-4 py-2 rounded-lg text-sm font-bold transition-all bg-obsidian text-white">USD $</button>
+          <button onclick="setCurrency('EUR')" data-curr="EUR" class="curr-btn px-4 py-2 rounded-lg text-sm font-bold transition-all text-gray-600 hover:text-obsidian">EUR €</button>
+          <button onclick="setCurrency('INR')" data-curr="INR" class="curr-btn px-4 py-2 rounded-lg text-sm font-bold transition-all text-gray-600 hover:text-obsidian">INR ₹</button>
+        </div>
+      </div>
+
+      <!-- 4 Pricing Tiers -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+        <!-- Tier 1: 1-Hour Strategy Call -->
+        <div class="bg-white rounded-2xl p-7 border border-gray-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-gray-500">1-on-1 Advisory</div>
+            <h3 class="font-display text-2xl font-bold uppercase text-obsidian mt-1">1-Hour Strategy Call</h3>
+            <div class="mt-5 mb-6">
+              <span class="font-display text-4xl font-bold text-obsidian price-val" data-usd="$65" data-eur="€60" data-inr="₹3,500">$65</span>
+              <span class="text-xs text-gray-500 ml-1">/ session</span>
+            </div>
+            <ul class="space-y-3 text-sm text-gray-600">
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>60-minute live video strategy call</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Feasibility &amp; seasonality check</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Route, bike, or border Q&amp;A</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Written PDF action summary</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('1-Hour Strategy Call', this)" class="mt-8 w-full py-3 rounded-xl bg-obsidian hover:bg-slateCard text-white font-semibold text-sm transition-all">
+            Select Package
+          </button>
+        </div>
+
+        <!-- Tier 2: Paperwork & CPD Assist -->
+        <div class="bg-white rounded-2xl p-7 border border-gray-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Visa &amp; Carnet Support</div>
+            <h3 class="font-display text-2xl font-bold uppercase text-obsidian mt-1">Paperwork &amp; CPD Assist</h3>
+            <div class="mt-5 mb-6">
+              <span class="font-display text-4xl font-bold text-obsidian price-val" data-usd="$249" data-eur="€230" data-inr="₹15,000">$249</span>
+              <span class="text-xs text-gray-500 ml-1">/ trip</span>
+            </div>
+            <ul class="space-y-3 text-sm text-gray-600">
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Complete visa &amp; LOI timeline</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Carnet de Passages (CPD) guidance</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Border-crossing cheat sheets</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Insurance &amp; customs checklist</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Paperwork & CPD Assist', this)" class="mt-8 w-full py-3 rounded-xl bg-obsidian hover:bg-slateCard text-white font-semibold text-sm transition-all">
+            Select Package
+          </button>
+        </div>
+
+        <!-- Tier 3: Full Expedition Blueprint (MOST POPULAR) -->
+        <div class="bg-obsidian text-white rounded-2xl p-7 border-2 border-amberRust flex flex-col justify-between shadow-xl relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amberRust text-white text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full shadow">
+            Most Popular
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-sand">Self-Guided Tour</div>
+            <h3 class="font-display text-2xl font-bold uppercase text-white mt-1">Full Expedition Blueprint</h3>
+            <div class="mt-5 mb-6">
+              <span class="font-display text-4xl font-bold text-white price-val" data-usd="$399" data-eur="€370" data-inr="₹25,000">$399</span>
+              <span class="text-xs text-gray-400 ml-1">/ up to 21 days</span>
+            </div>
+            <ul class="space-y-3 text-sm text-gray-300">
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Custom day-by-day itinerary</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Ready-to-load daily GPX files</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Vetted stays &amp; wild camp pins</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Fuel &amp; mechanic waypoints</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>60-min pre-trip briefing call</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Full Expedition Blueprint', this)" class="mt-8 w-full py-3 rounded-xl bg-amberRust hover:bg-amberHover text-white font-semibold text-sm transition-all shadow-lg shadow-amberRust/25">
+            Select Package
+          </button>
+        </div>
+
+        <!-- Tier 4: VIP End-to-End Concierge -->
+        <div class="bg-white rounded-2xl p-7 border border-gray-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-olive">Full A-to-Z Advisory</div>
+            <h3 class="font-display text-2xl font-bold uppercase text-obsidian mt-1">VIP End-to-End Concierge</h3>
+            <div class="mt-5 mb-6">
+              <span class="font-display text-4xl font-bold text-obsidian price-val" data-usd="$899" data-eur="€830" data-inr="₹55,000">$899</span>
+              <span class="text-xs text-gray-500 ml-1">/ multi-country</span>
+            </div>
+            <ul class="space-y-3 text-sm text-gray-600">
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Multi-country A-to-Z masterplan</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Full visa, LOI &amp; CPD roadmap</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Bike, luggage &amp; gear audit</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>Complete GPX masterpack</li>
+              <li class="flex items-start gap-2.5"><span class="text-amberRust font-bold">✓</span>30 days live WhatsApp support</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('VIP End-to-End Concierge', this)" class="mt-8 w-full py-3 rounded-xl bg-obsidian hover:bg-slateCard text-white font-semibold text-sm transition-all">
+            Select Package
+          </button>
+        </div>
+      </div>
+
+      <!-- Add-on Strip -->
+      <div class="bg-stoneMuted border border-gray-200 rounded-2xl p-6">
+        <div class="text-xs font-bold uppercase tracking-widest text-obsidian mb-4">Optional Add-Ons</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-xl p-4 border border-gray-200/80 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-sm text-obsidian">Extra Visa / LOI Module</div>
+              <div class="text-xs text-gray-500">Per additional country</div>
+            </div>
+            <div class="font-display text-xl font-bold text-amberRust price-val shrink-0" data-usd="$85" data-eur="€80" data-inr="₹5,500">$85</div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-gray-200/80 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-sm text-obsidian">Standalone GPX Pack</div>
+              <div class="text-xs text-gray-500">Tracks, fuel &amp; wild camp pins</div>
+            </div>
+            <div class="font-display text-xl font-bold text-amberRust price-val shrink-0" data-usd="$75" data-eur="€70" data-inr="₹5,000">$75</div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-gray-200/80 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-sm text-obsidian">Emergency WhatsApp Retainer</div>
+              <div class="text-xs text-gray-500">Per month of active riding</div>
+            </div>
+            <div class="font-display text-xl font-bold text-amberRust price-val shrink-0" data-usd="$175" data-eur="€160" data-inr="₹12,000">$175</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE TRIP ESTIMATOR ==================== -->
+  <section id="estimator" class="py-20 md:py-28 topo-bg-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-amberRust">Interactive Calculator</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase text-white mt-2">
+          Build Your Ride Estimator
+        </h2>
+        <p class="text-gray-400 mt-2 text-sm sm:text-base max-w-2xl">
+          Configure your corridor, duration, rider count, and support needs for an instant package recommendation and fee estimate.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Controls -->
+        <div class="lg:col-span-7 bg-slateDark border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Region / Corridor -->
+            <div class="sm:col-span-2">
+              <label for="estRegion" class="block text-xs font-bold uppercase tracking-wider text-sand mb-2">Region / Corridor</label>
+              <select id="estRegion" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberRust">
+                <option value="Pamir Highway & Central Asia">Pamir Highway &amp; Central Asia</option>
+                <option value="Mongolia Steppe Loop">Mongolia Steppe Loop</option>
+                <option value="Balkans & Caucasus Corridor">Balkans &amp; Caucasus Corridor</option>
+                <option value="Trans-Turkey & Black Canyon">Trans-Turkey &amp; Black Canyon</option>
+                <option value="Indian Himalayas & MP Heritage Loop">Indian Himalayas &amp; MP Heritage Loop</option>
+                <option value="Transcontinental (Multi-Region)">Transcontinental (Multi-Region)</option>
+              </select>
+            </div>
+
+            <!-- Number of Riders -->
+            <div>
+              <label for="estRiders" class="block text-xs font-bold uppercase tracking-wider text-sand mb-2">Riders</label>
+              <select id="estRiders" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberRust">
+                <option value="1">1 Rider (Solo)</option>
+                <option value="2">2 Riders</option>
+                <option value="3-4">3 – 4 Riders</option>
+                <option value="5+">5+ Group</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Duration -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-sand mb-2">Trip Duration</span>
+            <div class="grid grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="estDuration" value="short" checked class="peer sr-only" />
+                <div class="text-center py-2.5 px-3 rounded-xl border border-white/15 bg-obsidian text-xs sm:text-sm font-medium text-gray-300 peer-checked:border-amberRust peer-checked:bg-amberRust/15 peer-checked:text-white transition-all">
+                  1 – 2 Weeks
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="estDuration" value="medium" class="peer sr-only" />
+                <div class="text-center py-2.5 px-3 rounded-xl border border-white/15 bg-obsidian text-xs sm:text-sm font-medium text-gray-300 peer-checked:border-amberRust peer-checked:bg-amberRust/15 peer-checked:text-white transition-all">
+                  3 – 6 Weeks
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="estDuration" value="long" class="peer sr-only" />
+                <div class="text-center py-2.5 px-3 rounded-xl border border-white/15 bg-obsidian text-xs sm:text-sm font-medium text-gray-300 peer-checked:border-amberRust peer-checked:bg-amberRust/15 peer-checked:text-white transition-all">
+                  2 – 6+ Months
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Optional Add-Ons Checkboxes -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-sand mb-3">Optional Support &amp; Add-Ons</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-white/10 cursor-pointer hover:border-white/25 transition-colors">
+                <input type="checkbox" value="cpd" class="est-check w-4 h-4 accent-amberRust rounded" />
+                <span class="text-sm text-gray-200">Carnet (CPD) Guidance</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-white/10 cursor-pointer hover:border-white/25 transition-colors">
+                <input type="checkbox" value="visa" class="est-check w-4 h-4 accent-amberRust rounded" />
+                <span class="text-sm text-gray-200">Visa &amp; LOI Prep</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-white/10 cursor-pointer hover:border-white/25 transition-colors">
+                <input type="checkbox" value="bike" class="est-check w-4 h-4 accent-amberRust rounded" />
+                <span class="text-sm text-gray-200">Bike &amp; Gear Audit</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-white/10 cursor-pointer hover:border-white/25 transition-colors">
+                <input type="checkbox" value="support" class="est-check w-4 h-4 accent-amberRust rounded" />
+                <span class="text-sm text-gray-200">On-Road WhatsApp Support</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Output Card -->
+        <div class="lg:col-span-5 bg-slateCard border border-amberRust/40 rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-sand">Recommended Tier</span>
+            <span id="estCurrencyTag" class="text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-white">USD</span>
+          </div>
+
+          <h3 id="estTierName" class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">
+            Full Expedition Blueprint
+          </h3>
+
+          <div class="mt-4 mb-6 flex items-baseline gap-2">
+            <span id="estTotalFee" class="font-display text-4xl sm:text-5xl font-bold text-amberRust">$399</span>
+            <span class="text-xs text-gray-400">estimated consulting fee</span>
+          </div>
+
+          <div class="mb-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Itemized Deliverables</div>
+            <ul id="estDeliverables" class="space-y-2 text-sm text-gray-200">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <button
+            onclick="lockInEstimate()"
+            class="w-full py-4 rounded-xl bg-amberRust hover:bg-amberHover text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-amberRust/25 active:scale-95"
+          >
+            Send This Estimate to Rohit
+          </button>
+          <p class="text-[11px] text-gray-400 text-center mt-3">
+            No payment required now. Pre-fills your booking modal for WhatsApp or Email.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ROHIT UPADHYAY ==================== -->
+  <section id="about" class="py-20 md:py-28 bg-stoneLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Visual Badge -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-obsidian p-8 sm:p-10 text-white overflow-hidden shadow-xl">
+            <div class="absolute inset-0 topo-bg-dark opacity-70"></div>
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberRust/20 border border-amberRust/40 text-amberRust text-xs font-bold uppercase tracking-wider mb-6">
+                Principal Consultant • Based in India
+              </div>
+              <!-- Stylized Route Badge SVG -->
+              <div class="my-6 flex items-center justify-center">
+                <svg class="w-48 h-48 text-sand" viewBox="0 0 200 200" fill="none">
+                  <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="6 6" />
+                  <circle cx="100" cy="100" r="68" stroke="#D96B27" stroke-width="2" />
+                  <path d="M40 125 L75 85 L105 105 L140 60 L165 80" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="40" cy="125" r="5" fill="#D96B27" />
+                  <circle cx="140" cy="60" r="5" fill="#D96B27" />
+                  <text x="100" y="146" text-anchor="middle" fill="#C8BFA8" font-family="Oswald, sans-serif" font-size="13" letter-spacing="2.5">FRANCE → MONGOLIA</text>
+                  <text x="100" y="162" text-anchor="middle" fill="#D96B27" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">HONDA NX500 • 30 COUNTRIES</text>
+                </svg>
+              </div>
+              <div class="border-t border-white/10 pt-5 flex items-center justify-between">
+                <div>
+                  <div class="font-display text-2xl font-bold uppercase">Rohit Upadhyay</div>
+                  <div class="text-xs text-sand uppercase tracking-wider mt-0.5">Overland Expedition Consultant</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-display text-xl font-bold text-amberRust">40,000+ km</div>
+                  <div class="text-[11px] text-gray-400">Solo Overland</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Bio Content -->
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-amberRust">Why Work With Rohit</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase text-obsidian mt-2 mb-6">
+            Built From Real Dirt, Not Google Maps.
+          </h2>
+          <div class="space-y-4 text-gray-700 text-base leading-relaxed">
+            <p>
+              Whether you're prepping your own adventure bike, shipping across continents, or planning a 2-week self-guided escape, <strong>AdventuresOfBiru</strong> gives you unfiltered, commission-free guidance grounded in firsthand border stamps and field-tested GPX tracks.
+            </p>
+            <p>
+              Combining a <strong>data-driven planning background</strong> with hands-on mechanical and border-logistics experience, I help independent riders skip months of outdated forum threads on Carnet de Passages deposits, shifting e-Visa rules, and pass seasonality.
+            </p>
+            <p>
+              Whether you're prepping your own adventure bike, shipping across continents, or planning a 2-week self-guided escape, <strong>Horizon Axis</strong> gives you unfiltered, commission-free guidance grounded in firsthand border stamps and field-tested GPX tracks.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-gray-200">
+            <div>
+              <div class="font-display text-lg font-bold uppercase text-obsidian">Data-Driven</div>
+              <p class="text-xs text-gray-600 mt-1">Structured timelines for visas, LOIs, fuel ranges, and pass windows.</p>
+            </div>
+            <div>
+              <div class="font-display text-lg font-bold uppercase text-obsidian">Hands-On Prep</div>
+              <p class="text-xs text-gray-600 mt-1">Real mechanical, tire, spares, and weight-trimming expertise.</p>
+            </div>
+            <div>
+              <div class="font-display text-lg font-bold uppercase text-obsidian">100% Independent</div>
+              <p class="text-xs text-gray-600 mt-1">Zero commissions—only honest recommendations for your ride.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ACCORDION ==================== -->
+  <section id="faq" class="py-20 md:py-28 bg-stoneMuted/60 border-t border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-amberRust">Common Questions</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-obsidian mt-2">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-3" id="faqList">
+        <!-- FAQ 1: Carnet de Passages -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-semibold text-obsidian hover:text-amberRust transition-colors">
+            <span>Do you issue the Carnet de Passages (CPD) directly, or provide advisory?</span>
+            <span class="faq-icon text-2xl font-light text-amberRust transition-transform duration-200 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-6 text-sm text-gray-600 leading-relaxed">
+              Carnet de Passages (CPD) documents are legally issued only by national automobile associations (such as WIAA, ADAC, or AAA). I provide end-to-end advisory: determining whether you actually need a CPD for your exact corridor, preparing your application and valuation paperwork, minimizing deposit headaches, and coaching you on proper customs entry/exit stamping so your bond is refunded smoothly.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2: Self-guided vs Guided -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-semibold text-obsidian hover:text-amberRust transition-colors">
+            <span>How is a Self-Guided Blueprint different from a guided group tour?</span>
+            <span class="faq-icon text-2xl font-light text-amberRust transition-transform duration-200 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-6 text-sm text-gray-600 leading-relaxed">
+              Guided group tours lock you into fixed dates, a group pace, and typically cost $3,000–$6,000+. With a Self-Guided Blueprint, you ride on your own dates, at your own speed, and pay local prices for fuel and stays—while still getting pro-level daily GPX tracks, vetted accommodations, wild camping pins, and border cheat sheets.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3: Visa/LOI support -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-semibold text-obsidian hover:text-amberRust transition-colors">
+            <span>How does your Visa &amp; LOI support work for complex borders?</span>
+            <span class="faq-icon text-2xl font-light text-amberRust transition-transform duration-200 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-6 text-sm text-gray-600 leading-relaxed">
+              We build a passport-specific application calendar so your visas don't expire before you reach the border. You receive exact document checklists, e-Visa portal links, GBAO/ILP permit steps, and vetted agency contacts wherever a Letter of Invitation (LOI) is mandatory.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4: Motorcycle shipping / rental -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-semibold text-obsidian hover:text-amberRust transition-colors">
+            <span>Can you help decide between shipping my own bike vs. renting locally?</span>
+            <span class="faq-icon text-2xl font-light text-amberRust transition-transform duration-200 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-6 text-sm text-gray-600 leading-relaxed">
+              Yes. We run a clear cost-and-time breakdown comparing air/sea freight (crating, customs clearance, CPD bond) against local rentals or buying/selling in Europe or Central Asia—and connect you with vetted freight brokers and reliable rental outfits where appropriate.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 5: Refund & rescheduling policy -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-semibold text-obsidian hover:text-amberRust transition-colors">
+            <span>What is your payment, refund, and rescheduling policy?</span>
+            <span class="faq-icon text-2xl font-light text-amberRust transition-transform duration-200 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-6 text-sm text-gray-600 leading-relaxed">
+              Strategy calls are paid upfront via Wise, Stripe, or UPI (INR) and can be rescheduled up to 24 hours in advance at no charge. Multi-week blueprints and concierge packages are split 50% upfront to begin research and 50% upon delivery of your final GPX and documentation pack. If you cancel before research begins, your deposit is 100% refundable.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="topo-bg-dark text-gray-400 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-display text-2xl tracking-wider text-white uppercase font-bold block">AdventuresOfBiru</span>
+          <span class="text-xs tracking-[0.2em] text-sand uppercase block mt-1">Independent Overland Moto Consulting • Rohit Upadhyay</span>
+        </div>
+        <div class="flex flex-wrap gap-6 text-sm">
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#routes" class="hover:text-white transition-colors">Routes</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#estimator" class="hover:text-white transition-colors">Estimator</a>
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </div>
+        <button onclick="openBookingModal({ packageName: '1-Hour Strategy Call' })" class="bg-amberRust hover:bg-amberHover text-white font-semibold text-sm px-6 py-3 rounded-xl transition-all">
+          Book Consultation
+        </button>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>&copy; <span id="yearSpan"></span> AdventuresOfBiru | Overland Moto Consulting. All rights reserved.</p>
+        <p>Independent Advisory • 30+ Countries Field-Tested</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP QUICK-CHAT BUTTON ==================== -->
+  <a
+    id="floatingWaBtn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Quick chat on WhatsApp"
+    title="Quick chat with Rohit on WhatsApp"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-sm px-4 py-3 rounded-full shadow-xl shadow-black/25 transition-all hover:scale-105 active:scale-95"
+  >
+    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- ==================== UPGRADED BOOKING MODAL (WHATSAPP + FORMSPREE) ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-200 relative">
+      <!-- Close Button -->
+      <button onclick="closeBookingModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-lg text-gray-400 hover:text-obsidian hover:bg-gray-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Form View -->
+      <div id="modalFormView" class="p-6 sm:p-8">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amberRust">AdventuresOfBiru Inquiry</span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-obsidian mt-1">Plan Your Overland Ride</h3>
+        <p class="text-sm text-gray-500 mt-1 mb-5">Send your trip details via WhatsApp for the fastest reply, or via Email.</p>
+
+        <!-- Inline Status / Error / Placeholder Notice Box -->
+        <div id="modalNotice" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed border"></div>
+
+        <form id="bookingForm" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="modalName" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Full Name *</label>
+              <input type="text" id="modalName" required placeholder="Alex Mercer" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-obsidian focus:outline-none focus:border-amberRust" />
+            </div>
+            <div>
+              <label for="modalEmail" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Email Address *</label>
+              <input type="email" id="modalEmail" required placeholder="alex@email.com" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-obsidian focus:outline-none focus:border-amberRust" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="modalPhone" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">WhatsApp / Phone <span class="font-normal text-gray-400">(Optional)</span></label>
+              <input type="tel" id="modalPhone" placeholder="+91 / +44 / +1..." class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-obsidian focus:outline-none focus:border-amberRust" />
+            </div>
+            <div>
+              <label for="modalDeparture" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Target Departure Window</label>
+              <input type="text" id="modalDeparture" placeholder="e.g., July 2026 (3 weeks)" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-obsidian focus:outline-none focus:border-amberRust" />
+            </div>
+          </div>
+
+          <!-- Editable Package Dropdown -->
+          <div>
+            <label for="modalPackage" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Selected Package / Service</label>
+            <select id="modalPackage" class="w-full bg-stoneLight border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-obsidian focus:outline-none focus:border-amberRust">
+              <option value="1-Hour Strategy Call">1-Hour Strategy Call</option>
+              <option value="Paperwork & CPD Assist">Paperwork &amp; CPD Assist</option>
+              <option value="Full Expedition Blueprint">Full Expedition Blueprint</option>
+              <option value="VIP End-to-End Concierge">VIP End-to-End Concierge</option>
+              <option value="GPX Pack Request">GPX Pack Request</option>
+              <option value="Service Inquiry: Route Architecture">Service Inquiry: Route Architecture</option>
+              <option value="Custom Trip Estimate">Custom Trip Estimate</option>
+            </select>
+          </div>
+
+          <!-- Trip Details / Estimator Summary -->
+          <div>
+            <label for="modalDetails" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Trip Details / Estimator Summary</label>
+            <textarea id="modalDetails" rows="4" placeholder="Tell Rohit about your motorcycle, passport nationality, target route, and biggest questions..." class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-obsidian focus:outline-none focus:border-amberRust"></textarea>
+          </div>
+
+          <!-- Two Clear Submission Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <!-- Primary: Send via WhatsApp -->
+            <button
+              type="button"
+              id="btnSendWhatsApp"
+              onclick="handleWhatsAppSubmit()"
+              class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-sm transition-all shadow-md active:scale-95"
+            >
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Send via WhatsApp</span>
+            </button>
+
+            <!-- Secondary: Send via Email (Formspree) -->
+            <button
+              type="button"
+              id="btnSendEmail"
+              onclick="handleEmailSubmit()"
+              class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-obsidian hover:bg-slateCard text-white font-semibold text-sm transition-all shadow-md active:scale-95"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span id="btnSendEmailText">Send via Email</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Confirmation View -->
+      <div id="modalSuccessView" class="hidden p-8 text-center">
+        <div class="w-16 h-16 rounded-full bg-olive/15 text-olive flex items-center justify-center mx-auto mb-5">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 id="confirmTitle" class="font-display text-2xl font-bold uppercase text-obsidian">Inquiry Sent!</h3>
+        <p id="confirmSubtitle" class="text-sm text-gray-600 mt-2 mb-5 leading-relaxed"></p>
+        <div id="confirmSummaryBox" class="bg-stoneLight border border-gray-200 rounded-xl p-4 text-left text-xs text-gray-700 space-y-1.5 mb-6"></div>
+        <button onclick="closeBookingModal()" class="px-8 py-3 rounded-xl bg-obsidian hover:bg-slateCard text-white font-semibold text-sm transition-all">
+          Back to Website
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * OWNER CONFIGURATION — EDIT THESE 2 LINES TO GO LIVE
+     * =========================================================================
+     * 1. WHATSAPP_NUMBER: Your WhatsApp number with country code, digits only (no +, spaces, or dashes).
+     * 2. FORMSPREE_ENDPOINT: Create a free form at https://formspree.io and paste your endpoint URL.
+     */
+    const BOOKING_CONFIG = {
+      BRAND_NAME: "AdventuresOfBiru | Overland Moto Consulting",
+      WHATSAPP_NUMBER: "91XXXXXXXXXX",
+      FORMSPREE_ENDPOINT: "https://formspree.io/f/YOUR_FORM_ID",
+      CONSULTANT_EMAIL: "contact@adventuresofbiru.com"
+    };
+
+    // Set current year & wire floating WhatsApp button on load
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+    const floatingWaBtn = document.getElementById('floatingWaBtn');
+    const quickWaText = `Hi Rohit, I'm visiting ${BOOKING_CONFIG.BRAND_NAME} and would love to discuss an overland motorcycle trip.`;
+    floatingWaBtn.href = `https://wa.me/${BOOKING_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(quickWaText)}`;
+
+    // ---------- 1. MOBILE MENU TOGGLE ----------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeMenuIcon = document.getElementById('closeMenuIcon');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', !isHidden);
+      closeMenuIcon.classList.toggle('hidden', isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // ---------- 2. SERVICE FILTER PILLS ----------
+    const serviceTabs = document.querySelectorAll('.service-tab');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    serviceTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        serviceTabs.forEach((t) => {
+          t.classList.remove('bg-obsidian', 'text-white', 'active');
+          t.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+        });
+        tab.classList.add('bg-obsidian', 'text-white', 'active');
+        tab.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+
+        const filter = tab.getAttribute('data-filter');
+        serviceCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.classList.toggle('hidden', !(filter === 'all' || cat === filter));
+        });
+      });
+    });
+
+    // ---------- 3. MULTI-CURRENCY SWITCHER (USD / EUR / INR) ----------
+    let currentCurrency = 'USD';
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+
+      // Sync Pricing section buttons
+      document.querySelectorAll('.curr-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-curr') === curr;
+        btn.classList.toggle('bg-obsidian', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-gray-600', !isActive);
+      });
+
+      // Sync Navbar & Mobile currency buttons
+      document.querySelectorAll('.nav-curr-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-curr') === curr;
+        btn.classList.toggle('bg-amberRust', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-gray-400', !isActive);
+      });
+
+      // Update all pricing cards & add-ons
+      const attr = 'data-' + curr.toLowerCase();
+      document.querySelectorAll('.price-val').forEach((el) => {
+        el.textContent = el.getAttribute(attr);
+      });
+
+      // Sync estimator
+      updateEstimator();
+    }
+
+    // ---------- 4. INTERACTIVE TRIP ESTIMATOR ----------
+    const estRegion = document.getElementById('estRegion');
+    const estRiders = document.getElementById('estRiders');
+    const estChecks = document.querySelectorAll('.est-check');
+    const estDurationRadios = document.querySelectorAll('input[name="estDuration"]');
+
+    let lastEstimateTier = 'Full Expedition Blueprint';
+    let lastEstimateDetails = '';
+
+    function formatMoney(usdAmount) {
+      if (currentCurrency === 'USD') return '$' + usdAmount.toLocaleString('en-US');
+      if (currentCurrency === 'EUR') {
+        const eur = Math.round((usdAmount * 0.92) / 5) * 5;
+        return '€' + eur.toLocaleString('en-US');
+      }
+      if (currentCurrency === 'INR') {
+        const inr = Math.round((usdAmount * 62) / 500) * 500;
+        return '₹' + inr.toLocaleString('en-IN');
+      }
+      return '$' + usdAmount;
+    }
+
+    function updateEstimator() {
+      const region = estRegion.value;
+      const riders = estRiders.value;
+      const duration = document.querySelector('input[name="estDuration"]:checked').value;
+      const selectedAddons = Array.from(estChecks)
+        .filter((c) => c.checked)
+        .map((c) => c.value);
+
+      let tierName = 'Full Expedition Blueprint';
+      let baseUsd = 399;
+      const deliverables = [];
+
+      if (duration === 'long' || region === 'Transcontinental (Multi-Region)' || selectedAddons.length >= 3) {
+        tierName = 'VIP End-to-End Concierge';
+        baseUsd = 899;
+        deliverables.push('Multi-country A-to-Z expedition masterplan');
+        deliverables.push('Complete daily GPX masterpack + wild camp & fuel pins');
+        deliverables.push('Full visa, LOI & Carnet (CPD) roadmap');
+        deliverables.push('30 days live on-road WhatsApp support');
+      } else if (duration === 'medium') {
+        tierName = 'Full Expedition Blueprint';
+        baseUsd = 499;
+        deliverables.push('Extended 3–6 week day-by-day itinerary & daily GPX files');
+        deliverables.push('Vetted rider stays, fuel & mechanic waypoints');
+        deliverables.push('60-min pre-trip strategy & briefing call');
+      } else {
+        tierName = 'Full Expedition Blueprint';
+        baseUsd = 399;
+        deliverables.push('Custom 1–2 week itinerary & daily GPX files');
+        deliverables.push('Vetted rider stays, wild camp & fuel pins');
+        deliverables.push('60-min pre-trip briefing call');
+      }
+
+      // Add-on pricing (if not already bundled in VIP)
+      if (tierName !== 'VIP End-to-End Concierge') {
+        if (selectedAddons.includes('cpd')) {
+          baseUsd += 140;
+          deliverables.push('Carnet de Passages (CPD) & customs stamping guide');
+        }
+        if (selectedAddons.includes('visa')) {
+          baseUsd += 85;
+          deliverables.push('Passport-specific Visa & LOI timeline');
+        }
+        if (selectedAddons.includes('bike')) {
+          baseUsd += 75;
+          deliverables.push('Motorcycle, luggage & camping weight audit');
+        }
+        if (selectedAddons.includes('support')) {
+          baseUsd += 175;
+          deliverables.push('1-month Live WhatsApp On-Road Support');
+        }
+      }
+
+      // Small group coordination adjustment
+      if (riders === '3-4') {
+        baseUsd += 90;
+        deliverables.push('Group logistics coordination (3–4 riders)');
+      } else if (riders === '5+') {
+        baseUsd += 180;
+        deliverables.push('Group logistics coordination (5+ riders)');
+      }
+
+      const formattedFee = formatMoney(baseUsd);
+      document.getElementById('estCurrencyTag').textContent = currentCurrency;
+      document.getElementById('estTierName').textContent = tierName;
+      document.getElementById('estTotalFee').textContent = formattedFee;
+
+      document.getElementById('estDeliverables').innerHTML = deliverables
+        .map((item) => `<li class="flex items-start gap-2"><span class="text-amberRust font-bold">✓</span><span>${item}</span></li>`)
+        .join('');
+
+      const durationLabel = duration === 'short' ? '1–2 Weeks' : duration === 'medium' ? '3–6 Weeks' : '2–6+ Months';
+      const addonsLabel = selectedAddons.length ? selectedAddons.join(', ').toUpperCase() : 'None';
+
+      lastEstimateTier = tierName;
+      lastEstimateDetails = `Estimated Package: ${tierName} (${formattedFee} ${currentCurrency})\nCorridor: ${region}\nDuration: ${durationLabel}\nRiders: ${riders}\nAdd-Ons: ${addonsLabel}`;
+    }
+
+    estRegion.addEventListener('change', updateEstimator);
+    estRiders.addEventListener('change', updateEstimator);
+    estChecks.forEach((c) => c.addEventListener('change', updateEstimator));
+    estDurationRadios.forEach((r) => r.addEventListener('change', updateEstimator));
+    updateEstimator();
+
+    function lockInEstimate() {
+      openBookingModal({
+        packageName: lastEstimateTier,
+        notes: lastEstimateDetails
+      });
+    }
+
+    // ---------- 5. FAQ ACCORDION ----------
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // ---------- 6. UPGRADED BOOKING MODAL (WHATSAPP + FORMSPREE) ----------
+    const bookingModal = document.getElementById('bookingModal');
+    const modalFormView = document.getElementById('modalFormView');
+    const modalSuccessView = document.getElementById('modalSuccessView');
+    const modalNotice = document.getElementById('modalNotice');
+    const bookingForm = document.getElementById('bookingForm');
+
+    function hideNotice() {
+      modalNotice.classList.add('hidden');
+      modalNotice.innerHTML = '';
+    }
+
+    function showNotice(type, htmlContent) {
+      modalNotice.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-800', 'bg-amber-50', 'border-amber-200', 'text-amber-900');
+      if (type === 'error') {
+        modalNotice.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+      } else {
+        modalNotice.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+      }
+      modalNotice.innerHTML = htmlContent;
+    }
+
+    function openBookingModal({ packageName = '1-Hour Strategy Call', notes = '' } = {}) {
+      hideNotice();
+      const pkgSelect = document.getElementById('modalPackage');
+
+      // Select matching option or add dynamic option if needed
+      let found = false;
+      for (let i = 0; i < pkgSelect.options.length; i++) {
+        if (pkgSelect.options[i].value === packageName) {
+          pkgSelect.selectedIndex = i;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        const opt = document.createElement('option');
+        opt.value = packageName;
+        opt.textContent = packageName;
+        pkgSelect.appendChild(opt);
+        pkgSelect.value = packageName;
+      }
+
+      if (notes) {
+        document.getElementById('modalDetails').value = notes;
+      }
+
+      modalFormView.classList.remove('hidden');
+      modalSuccessView.classList.add('hidden');
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function selectPackage(pkgName, btnEl) {
+      const card = btnEl.closest('div');
+      const priceEl = card ? card.querySelector('.price-val') : null;
+      const priceText = priceEl ? priceEl.textContent : '';
+      openBookingModal({
+        packageName: pkgName,
+        notes: `Selected Tier: ${pkgName} (${priceText} ${currentCurrency})`
+      });
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !bookingModal.classList.contains('hidden')) {
+        closeBookingModal();
+      }
+    });
+
+    function collectAndValidateForm() {
+      hideNotice();
+      const name = document.getElementById('modalName').value.trim();
+      const email = document.getElementById('modalEmail').value.trim();
+      const phone = document.getElementById('modalPhone').value.trim();
+      const departure = document.getElementById('modalDeparture').value.trim();
+      const pkg = document.getElementById('modalPackage').value;
+      const details = document.getElementById('modalDetails').value.trim();
+
+      if (!name) {
+        showNotice('error', '<strong>Full Name is required.</strong> Please enter your name before sending.');
+        document.getElementById('modalName').focus();
+        return null;
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        showNotice('error', '<strong>Valid Email Address is required.</strong> Please check your email format.');
+        document.getElementById('modalEmail').focus();
+        return null;
+      }
+
+      return {
+        name,
+        email,
+        phone: phone || 'Not provided',
+        departure: departure || 'Flexible / TBD',
+        package: pkg,
+        currency: currentCurrency,
+        details: details || 'No additional notes provided.'
+      };
+    }
+
+    function buildWhatsAppMessage(data) {
+      return [
+        `*${BOOKING_CONFIG.BRAND_NAME} — New Consulting Inquiry*`,
+        `────────────────────`,
+        `*Name:* ${data.name}`,
+        `*Email:* ${data.email}`,
+        `*Phone/WhatsApp:* ${data.phone}`,
+        `*Package:* ${data.package}`,
+        `*Currency:* ${data.currency}`,
+        `*Target Departure:* ${data.departure}`,
+        ``,
+        `*Trip Details:*`,
+        data.details
+      ].join('\n');
+    }
+
+    function isFormspreeConfigured() {
+      return (
+        BOOKING_CONFIG.FORMSPREE_ENDPOINT &&
+        !BOOKING_CONFIG.FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')
+      );
+    }
+
+    function showConfirmationView(channelTitle, channelSubtitle, data) {
+      document.getElementById('confirmTitle').textContent = channelTitle;
+      document.getElementById('confirmSubtitle').textContent = channelSubtitle;
+      document.getElementById('confirmSummaryBox').innerHTML = `
+        <div><span class="font-bold text-obsidian">Name:</span> ${data.name}</div>
+        <div><span class="font-bold text-obsidian">Email:</span> ${data.email}</div>
+        <div><span class="font-bold text-obsidian">Package:</span> ${data.package} (${data.currency})</div>
+        <div><span class="font-bold text-obsidian">Departure:</span> ${data.departure}</div>
+      `;
+      modalFormView.classList.add('hidden');
+      modalSuccessView.classList.remove('hidden');
+      bookingForm.reset();
+    }
+
+    // (a) PRIMARY: SEND VIA WHATSAPP (+ non-blocking Formspree copy if configured)
+    function handleWhatsAppSubmit() {
+      const data = collectAndValidateForm();
+      if (!data) return;
+
+      const waMessage = buildWhatsAppMessage(data);
+      const waUrl = `https://wa.me/${BOOKING_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
+      // Open WhatsApp in new tab
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      // Non-blocking background email copy via Formspree if configured
+      if (isFormspreeConfigured()) {
+        fetch(BOOKING_CONFIG.FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            ...data,
+            _subject: `[AdventuresOfBiru WhatsApp Lead] ${data.package} - ${data.name}`,
+            submission_channel: 'WhatsApp (+ Background Email Copy)'
+          })
+        }).catch(() => {
+          // Silently ignore background copy errors so WhatsApp flow stays seamless
+        });
+      }
+
+      showConfirmationView(
+        'WhatsApp Chat Opened!',
+        'Your structured inquiry is ready in WhatsApp. Just tap Send in WhatsApp and Rohit will reply shortly.',
+        data
+      );
+    }
+
+    // (b) SECONDARY: SEND VIA EMAIL (FORMSPREE)
+    async function handleEmailSubmit() {
+      const data = collectAndValidateForm();
+      if (!data) return;
+
+      // Placeholder detection
+      if (!isFormspreeConfigured()) {
+        const mailtoSubject = encodeURIComponent(`AdventuresOfBiru Inquiry: ${data.package} (${data.name})`);
+        const mailtoBody = encodeURIComponent(
+          `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nPackage: ${data.package} (${data.currency})\nDeparture: ${data.departure}\n\nTrip Details:\n${data.details}`
+        );
+        const mailtoHref = `mailto:${BOOKING_CONFIG.CONSULTANT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+        showNotice(
+          'warning',
+          `<strong>Email form isn't connected yet.</strong> Formspree is still using a placeholder ID. You can send your inquiry right now using one of these options:
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            <button type="button" onclick="handleWhatsAppSubmit()" class="px-3 py-1.5 rounded-lg bg-[#25D366] text-white font-semibold text-xs hover:bg-[#1EBE5D]">Send via WhatsApp</button>
+            <a href="${mailtoHref}" class="px-3 py-1.5 rounded-lg bg-obsidian text-white font-semibold text-xs hover:bg-slateCard inline-block">Open Email Client</a>
+          </div>`
+        );
+        return;
+      }
+
+      // Loading state
+      const btnEmail = document.getElementById('btnSendEmail');
+      const btnEmailText = document.getElementById('btnSendEmailText');
+      btnEmail.disabled = true;
+      btnEmail.classList.add('opacity-70', 'cursor-not-allowed');
+      btnEmailText.textContent = 'Sending...';
+
+      try {
+        const response = await fetch(BOOKING_CONFIG.FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            ...data,
+            _subject: `[AdventuresOfBiru Email Lead] ${data.package} - ${data.name}`,
+            submission_channel: 'Email (Formspree)'
+          })
+        });
+
+        if (response.ok) {
+          showConfirmationView(
+            'Email Inquiry Sent!',
+            `Thanks, ${data.name}. Your inquiry has been delivered to Rohit's inbox. Expect a reply within 24 hours.`,
+            data
+          );
+        } else {
+          throw new Error('Formspree returned an error status.');
+        }
+      } catch (err) {
+        showNotice(
+          'error',
+          `<strong>Could not send email right now.</strong> There was a network or server error.
+          <div class="mt-2">
+            <button type="button" onclick="handleWhatsAppSubmit()" class="px-3 py-1.5 rounded-lg bg-[#25D366] text-white font-semibold text-xs hover:bg-[#1EBE5D]">Try WhatsApp Instead</button>
+          </div>`
+        );
+      } finally {
+        btnEmail.disabled = false;
+        btnEmail.classList.remove('opacity-70', 'cursor-not-allowed');
+        btnEmailText.textContent = 'Send via Email';
+      }
+    }
+  </script>
+</body>
+</html>
